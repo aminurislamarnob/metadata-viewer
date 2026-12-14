@@ -47,7 +47,8 @@ class Assets {
      * @return void
      */
     public function register_styles() {
-        wp_register_style( 'metadata_viewer_admin_style', METADATA_VIEWER_PLUGIN_ASSET . '/admin/css/style.css', [], METADATA_VIEWER_PLUGIN_VERSION );
+        $deps = is_admin() ? [ 'dashicons' ] : [];
+        wp_register_style( 'metadata_viewer_admin_style', METADATA_VIEWER_PLUGIN_ASSET . '/admin/css/style.css', $deps, METADATA_VIEWER_PLUGIN_VERSION );
     }
 
     /**

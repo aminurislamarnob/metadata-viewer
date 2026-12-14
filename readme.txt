@@ -2,9 +2,9 @@
 Contributors: pluginizelab, aminurislam01
 Donate link: https://www.buymeacoffee.com/aiarnob
 Tags: metadata, post meta, user meta, custom post type meta, meta viewer
-Requires at least: 6.0.0
+Requires at least: 6.0
 Stable tag: 2.2.4
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
