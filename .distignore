@@ -23,6 +23,7 @@ composer.lock
 README.md
 CHANGELOG.md
 LICENSE
+phpcs.xml
 phpcs.xml.dist
 phpunit.xml.dist
 phpunit.xml

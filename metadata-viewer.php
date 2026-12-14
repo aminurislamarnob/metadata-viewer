@@ -3,13 +3,16 @@
  * Plugin Name: Metadata Viewer
  * Plugin URI:  https://wordpress.org/plugins/metadata-viewer
  * Description: Show post, user metadata in a metabox when editing posts / pages / user / custom post type - a great dev tool for debugging issues with post or user metadata.
- * Version: 2.2.4
+ * Version: 2.2.5
  * Author: pluginizelab
  * Author URI: https://wordpress.org/plugins/metadata-viewer
  * Text Domain: metadata-viewer
- * WC requires at least: 5.0.0
  * Domain Path: /languages/
- * License: GPL2
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
+ * WC requires at least: 5.0.0
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 use WeLabs\MetadataViewer\MetadataViewer;
 

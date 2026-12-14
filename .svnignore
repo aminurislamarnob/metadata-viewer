@@ -20,6 +20,7 @@ phpcs.ruleset.xml
 src
 CONTRIBUTING.md
 config.json
+phpcs.xml
 phpcs.xml.dist
 webpack.config.js
 webpack-dependency-mapping.js
