@@ -50,7 +50,9 @@ class CommentMetaData {
 			return;
 		}
 
-		$comment_meta = get_metadata( 'comment', (int) $comment_object->comment_ID );
+		$comment_id     = (int) $comment_object->comment_ID;
+		$is_woocommerce = 'product' === get_post_type( (int) $comment_object->comment_post_ID );
+		$comment_meta   = Helpers::get_visible_metadata( get_metadata( 'comment', $comment_id ), 'comment', $comment_id, $is_woocommerce );
 		Helpers::get_metadata_table_view( $comment_meta );
 	}
 }

@@ -45,13 +45,12 @@ class TaxonomyMetaData {
 	 * @return void
 	 */
 	public function render_show_taxonomy_metadata( $term, $taxonomy ) {
-		unset( $taxonomy );
-
 		if ( ! isset( $term->term_id ) ) {
 			return;
 		}
 
-		$term_meta = get_metadata( 'term', (int) $term->term_id );
+		$term_id   = (int) $term->term_id;
+		$term_meta = Helpers::get_visible_metadata( get_metadata( 'term', $term_id ), 'term', $term_id, is_object_in_taxonomy( 'product', $taxonomy ) );
 
 		welabs_metadata_viewer()->get_template(
 			'taxonomy-metadata-viewer.php',
