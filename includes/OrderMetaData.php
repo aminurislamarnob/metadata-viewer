@@ -53,7 +53,7 @@ class OrderMetaData {
 			return;
 		}
 
-		$post_meta = $this->get_order_meta_for_viewer( $order_object );
+		$post_meta = Helpers::get_visible_metadata( $this->get_order_meta_for_viewer( $order_object ), 'post', (int) $order_object->get_id(), true );
 		require_once METADATA_VIEWER_TEMPLATE_DIR . '/order-metadata-viewer-table.php';
 	}
 

@@ -49,6 +49,10 @@ class DokanMetaData {
 			return;
 		}
 
+		if ( ! $this->can_view_order( $order->get_id() ) ) {
+			return;
+		}
+
 		$this->enqueue_assets();
 
 		welabs_metadata_viewer()->get_template(
@@ -72,8 +76,55 @@ class DokanMetaData {
 	 */
 	public function render_order_panel_body( $order ) {
 		add_filter( 'metadata_viewer_order_search_icon_html', array( $this, 'dokan_search_icon_html' ) );
+		add_filter( 'metadata_viewer_visible_metadata', array( $this, 'hide_customer_metadata' ), PHP_INT_MAX );
 		welabs_metadata_viewer()->woo_order_meta_data->render_show_order_metadata( $order );
+		remove_filter( 'metadata_viewer_visible_metadata', array( $this, 'hide_customer_metadata' ), PHP_INT_MAX );
 		remove_filter( 'metadata_viewer_order_search_icon_html', array( $this, 'dokan_search_icon_html' ) );
+	}
+
+	/**
+	 * Follow Dokan's "Hide Customer Info" setting: leave customer details out
+	 * of a vendor's order metadata, as Dokan does on its order details page and
+	 * in its order export.
+	 *
+	 * @param array $metadata Metadata grouped by key.
+	 *
+	 * @return array
+	 */
+	public function hide_customer_metadata( $metadata ) {
+		if ( 'off' === dokan_get_option( 'hide_customer_info', 'dokan_selling', 'off' ) || current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
+			return $metadata;
+		}
+
+		return array_filter(
+			$metadata,
+			function ( $key ) {
+				// Dokan's own "shipping_fee_recipient" keys say who earns the fee, not where the order goes.
+				return ! preg_match( '/^_?(billing|shipping|customer)_(?!(tax_)?fee_recipient$)/i', (string) $key );
+			},
+			ARRAY_FILTER_USE_KEY
+		);
+	}
+
+	/**
+	 * Check if the current user may see an order's metadata on the dashboard.
+	 *
+	 * Dokan fires `dokan_order_content_inside_after` for any `order_id` in the
+	 * address, so the order has to be checked here the way Dokan checks it
+	 * before showing its details.
+	 *
+	 * @param int $order_id The order ID.
+	 *
+	 * @return bool
+	 */
+	private function can_view_order( $order_id ) {
+		// phpcs:disable WordPress.WP.Capabilities.Unknown -- WooCommerce and Dokan capabilities.
+		if ( current_user_can( 'manage_woocommerce' ) ) {
+			return true;
+		}
+
+		return current_user_can( 'dokan_view_order' ) && dokan_is_seller_has_order( dokan_get_current_user_id(), $order_id );
+		// phpcs:enable WordPress.WP.Capabilities.Unknown
 	}
 
 	/**
@@ -92,6 +143,10 @@ class DokanMetaData {
 		$product_id = absint( wp_unslash( $_GET['product_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		if ( ! $product_id || 'product' !== get_post_type( $product_id ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_woocommerce' ) && ! dokan_is_product_author( $product_id ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
 			return;
 		}
 
@@ -119,7 +174,7 @@ class DokanMetaData {
 	 */
 	public function render_product_panel_body( $product_id ) {
 		add_filter( 'metadata_viewer_search_icon_html', array( $this, 'dokan_search_icon_html' ) );
-		Helpers::get_metadata_table_view( get_metadata( 'post', (int) $product_id ) );
+		Helpers::get_metadata_table_view( Helpers::get_visible_metadata( get_metadata( 'post', (int) $product_id ), 'post', (int) $product_id, true ) );
 		remove_filter( 'metadata_viewer_search_icon_html', array( $this, 'dokan_search_icon_html' ) );
 	}
 

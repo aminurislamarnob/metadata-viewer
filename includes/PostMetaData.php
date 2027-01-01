@@ -55,7 +55,9 @@ class PostMetaData {
 			return;
 		}
 
-		$post_meta = get_metadata( 'post', (int) $post_object->ID );
+		$post_id        = (int) $post_object->ID;
+		$is_woocommerce = in_array( get_post_type( $post_id ), array( 'product', 'product_variation', 'shop_order', 'shop_order_refund', 'shop_coupon' ), true );
+		$post_meta      = Helpers::get_visible_metadata( get_metadata( 'post', $post_id ), 'post', $post_id, $is_woocommerce );
 
 		return Helpers::get_metadata_table_view( $post_meta );
 	}
