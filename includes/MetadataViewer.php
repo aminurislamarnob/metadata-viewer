@@ -19,7 +19,7 @@ final class MetadataViewer {
 	 *
 	 * @var string
 	 */
-	public $version = '2.2.5';
+	public $version = '2.2.6';
 
 	/**
 	 * Instance of self
